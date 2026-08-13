@@ -1,0 +1,30 @@
+[
+  {
+    "scity": "NewTaipei",
+    "sno": "500201001",
+    "sna": "YouBike2.0 Test New Taipei Station",
+    "sarea": "板橋區",
+    "ar": "測試路 3 號",
+    "tot_quantity": "30",
+    "sbi_quantity": "11",
+    "bemp": "19",
+    "mday": "2026-08-13 09:00:00",
+    "lat": "25.014000",
+    "lng": "121.463000",
+    "act": "1"
+  },
+  {
+    "scity": "NewTaipei",
+    "sno": "500201002",
+    "sna": "YouBike2.0 Test New Taipei Second Station",
+    "sarea": "新店區",
+    "ar": "測試路 4 號",
+    "tot_quantity": "15",
+    "sbi_quantity": "15",
+    "bemp": "0",
+    "mday": "2026-08-13 09:00:00",
+    "lat": "24.967000",
+    "lng": "121.542000",
+    "act": "1"
+  }
+]

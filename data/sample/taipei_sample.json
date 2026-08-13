@@ -1,0 +1,32 @@
+[
+  {
+    "sno": "500101001",
+    "sna": "YouBike2.0 Test Taipei Station",
+    "sarea": "大安區",
+    "ar": "測試路 1 號",
+    "quantity": 20,
+    "available_rent_bikes": 8,
+    "available_return_bikes": 12,
+    "latitude": 25.026768,
+    "longitude": 121.543263,
+    "act": "1",
+    "mday": "2026-08-13 09:00:00",
+    "srcUpdateTime": "2026-08-13 09:00:00",
+    "infoTime": "2026-08-13 09:00:00"
+  },
+  {
+    "sno": "500101002",
+    "sna": "YouBike2.0 Test Taipei Second Station",
+    "sarea": "信義區",
+    "ar": "測試路 2 號",
+    "quantity": 10,
+    "available_rent_bikes": 0,
+    "available_return_bikes": 10,
+    "latitude": 25.033964,
+    "longitude": 121.564468,
+    "act": "1",
+    "mday": "2026-08-13 09:00:00",
+    "srcUpdateTime": "2026-08-13 09:00:00",
+    "infoTime": "2026-08-13 09:00:00"
+  }
+]
