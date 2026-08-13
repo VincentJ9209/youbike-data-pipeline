@@ -1,6 +1,7 @@
 """PostgreSQL schema bootstrap and idempotent raw snapshot persistence."""
 
 from collections.abc import Sequence
+import os
 from pathlib import Path
 
 import psycopg
@@ -29,7 +30,9 @@ def connect_database(database_url: str) -> psycopg.Connection:
 
 def bootstrap_database(conn: psycopg.Connection) -> None:
     """Create the raw snapshot table when it is absent."""
-    schema_sql = (Path(__file__).parents[2] / "sql" / "bootstrap.sql").read_text(encoding="utf-8")
+    default_schema_path = Path(__file__).parents[2] / "sql" / "bootstrap.sql"
+    schema_path = Path(os.getenv("YOUBIKE_BOOTSTRAP_SQL_PATH", default_schema_path))
+    schema_sql = schema_path.read_text(encoding="utf-8")
     with conn.cursor() as cursor:
         cursor.execute(schema_sql)
     conn.commit()
