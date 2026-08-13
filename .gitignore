@@ -12,4 +12,5 @@ postgres-data/
 airflow-data/
 dbt/target/
 dbt/logs/
+dbt/profiles.yml
 *.py[cod]

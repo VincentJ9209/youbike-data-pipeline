@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_station
+    columns:
+      - name: station_key
+        tests: [not_null, unique]
+  - name: fct_station_availability
+    columns:
+      - name: station_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_station')
+                field: station_key
+      - name: source_updated_at
+        tests: [not_null]
+  - name: mart_district_availability
+    columns:
+      - name: source_city
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["taipei", "new_taipei"]

@@ -5,6 +5,7 @@ description = "Reproducible local YouBike ELT pipeline."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "dbt-postgres>=1.10,<2.0",
     "httpx>=0.28,<1.0",
     "psycopg[binary]>=3.2,<4.0",
 ]
