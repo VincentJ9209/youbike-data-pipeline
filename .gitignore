@@ -13,4 +13,5 @@ airflow-data/
 dbt/target/
 dbt/logs/
 dbt/profiles.yml
+dbt/.user.yml
 *.py[cod]
