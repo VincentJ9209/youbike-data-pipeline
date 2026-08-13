@@ -1,0 +1,12 @@
+.git/
+.venv/
+.uv-cache/
+.docker-config/
+.env
+dbt/target/
+dbt/logs/
+dbt/profiles.yml
+dbt/.user.yml
+__pycache__/
+.pytest_cache/
+

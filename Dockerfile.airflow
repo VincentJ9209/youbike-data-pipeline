@@ -1,0 +1,19 @@
+FROM apache/airflow:3.3.0-python3.12
+
+USER root
+
+WORKDIR /opt/airflow/app
+
+COPY --chown=airflow:root pyproject.toml uv.lock README.md ./
+COPY --chown=airflow:root src ./src
+COPY --chown=airflow:root sql ./sql
+COPY --chown=airflow:root dbt /opt/airflow/dbt
+COPY --chown=airflow:root airflow/dags /opt/airflow/dags
+
+USER airflow
+RUN cp /opt/airflow/dbt/profiles.example.yml /opt/airflow/dbt/profiles.yml
+RUN pip install --no-cache-dir /opt/airflow/app
+
+ENV PYTHONPATH=/opt/airflow/app/src
+ENV DBT_PROJECT_DIR=/opt/airflow/dbt
+ENV YOUBIKE_BOOTSTRAP_SQL_PATH=/opt/airflow/app/sql/bootstrap.sql
