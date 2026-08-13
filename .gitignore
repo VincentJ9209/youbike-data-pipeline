@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+target/
+logs/
+postgres-data/
+airflow-data/
+dbt/target/
+dbt/logs/
+*.py[cod]
+
