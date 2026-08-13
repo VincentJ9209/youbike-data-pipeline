@@ -89,6 +89,16 @@ Freshness is deliberately excluded from CI so that CI does not depend on externa
 
 The workflow does not call a live YouBike API and requires no secrets.
 
+## Docker Hub image
+
+The verified public Airflow image is available at [vincent930/youbike-data-pipeline-airflow](https://hub.docker.com/r/vincent930/youbike-data-pipeline-airflow).
+
+```powershell
+docker pull vincent930/youbike-data-pipeline-airflow:latest
+```
+
+The image is built exclusively from `Dockerfile.airflow` after the CI `test` job succeeds on pushes to `master`.
+
 ## Repository layout
 
 ```text
