@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: youbike_test
+          POSTGRES_USER: youbike
+          POSTGRES_PASSWORD: youbike_test
+        options: >-
+          --health-cmd "pg_isready -U youbike -d youbike_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+        ports:
+          - 5432:5432
+    env:
+      DATABASE_URL: postgresql://youbike:youbike_test@localhost:5432/youbike_test
+      DBT_HOST: localhost
+      DBT_PORT: "5432"
+      DBT_USER: youbike
+      DBT_PASSWORD: youbike_test
+      DBT_DATABASE: youbike_test
+      DBT_SCHEMA: public
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+
+      - name: Synchronize locked dependencies
+        run: uv sync --frozen --dev
+
+      - name: Run Python tests
+        run: uv run pytest -q
+
+      - name: Load deterministic dbt fixture data
+        run: uv run python scripts/load_sample_data.py
+
+      - name: Run dbt build
+        run: |
+          cp dbt/profiles.example.yml dbt/profiles.yml
+          uv run dbt debug --project-dir dbt --profiles-dir dbt
+          uv run dbt build --project-dir dbt --profiles-dir dbt
+
+      - name: Validate Airflow DAG import in the production image
+        run: |
+          docker build --tag youbike-airflow-ci --file Dockerfile.airflow .
+          docker run --rm --entrypoint /bin/bash youbike-airflow-ci -lc "airflow db migrate && airflow dags list-import-errors"
