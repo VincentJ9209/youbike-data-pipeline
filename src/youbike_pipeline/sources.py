@@ -38,7 +38,7 @@ def parse_taipei(payload: object, *, captured_at: datetime) -> list[StationSnaps
             station_name=_required_text(row, "sna"),
             district=_required_text(row, "sarea"),
             address=_optional_text(row.get("ar")),
-            capacity=_integer(row, "quantity"),
+            capacity=_integer(row, "Quantity"),
             available_bikes=_integer(row, "available_rent_bikes"),
             available_docks=_integer(row, "available_return_bikes"),
             latitude=_float(row, "latitude"),
