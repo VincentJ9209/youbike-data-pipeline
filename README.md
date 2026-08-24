@@ -17,7 +17,7 @@ The project demonstrates a compact but complete ELT workflow: **source normaliza
 |---|---|
 | **Data Sources** | 臺北市、新北市官方 YouBike 2.0 即時資料 |
 | **Ingestion** | Python adapters → canonical `StationSnapshot` |
-| **Persistence** | PostgreSQL `raw.youbike_station_snapshots` |
+| **Persistence** | PostgreSQL `raw_youbike_snapshot` |
 | **Idempotency** | Primary key：`(source_city, station_id, source_updated_at)` |
 | **Transformation** | dbt staging / dimension / fact / district mart |
 | **Data Quality** | 15 dbt tests；not-null、unique、accepted values、non-negative、capacity bounds、relationship |
@@ -55,7 +55,7 @@ flowchart LR
     N[New Taipei YouBike API<br/>新北 YouBike] --> A
 
     A --> C[Canonical StationSnapshot]
-    C --> P[(PostgreSQL<br/>raw.youbike_station_snapshots)]
+    C --> P[(PostgreSQL<br/>raw_youbike_snapshot)]
 
     P --> S[dbt Staging]
     S --> D[dim_station]
@@ -157,7 +157,7 @@ tot_quantity
 Raw snapshots 儲存在：
 
 ```text
-raw.youbike_station_snapshots
+raw_youbike_snapshot
 ```
 
 資料唯一性使用：
@@ -203,7 +203,7 @@ same source state
 資料流：
 
 ```text
-raw.youbike_station_snapshots
+raw_youbike_snapshot
             ↓
 stg_youbike_snapshots
        ↙           ↘
